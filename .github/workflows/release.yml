@@ -1,4 +1,4 @@
-name: Build and release PowerSlideSuper v1.0.2
+name: Build and release PowerSlideSuper v1.0.3
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: powerslidesuper-release-v102
+  group: powerslidesuper-release-v103
   cancel-in-progress: false
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: thythet/thythet
-          ref: b7e8bfd69f7b1ee32ce155a9778ecc4c727dcae3
+          ref: 3a43a2574c15db45211c5bfff1b359a38313aba5
           sparse-checkout: powerslidesuper
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -103,20 +103,20 @@ jobs:
       - name: Validate and stage the desktop application
         working-directory: powerslidesuper/powerslidepro-desktop
         run: |
-          node -e "if(require('./package.json').version!=='1.0.2')process.exit(1)"
+          node -e "if(require('./package.json').version!=='1.0.3')process.exit(1)"
           npm run check
           test -s payload/tahoe80/assets/powerslidepro-presenter.html
           test -s payload/tahoe80/assets/js/powerslidepro-live-v1.js
       - uses: actions/upload-artifact@v4
         with:
-          name: powerslidesuper-102-desktop-source
+          name: powerslidesuper-103-desktop-source
           path: powerslidesuper/powerslidepro-desktop/
           if-no-files-found: error
           retention-days: 2
           include-hidden-files: true
       - uses: actions/upload-artifact@v4
         with:
-          name: powerslidesuper-102-web
+          name: powerslidesuper-103-web
           path: |
             powerslidesuper/apps/deckcraft-web/
           if-no-files-found: error
@@ -138,7 +138,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: powerslidesuper-102-desktop-source
+          name: powerslidesuper-103-desktop-source
           path: powerslidepro-desktop
       - uses: actions/setup-node@v4
         with:
@@ -159,7 +159,7 @@ jobs:
         run: npm run dist:${{ matrix.target }}
       - uses: actions/upload-artifact@v4
         with:
-          name: powerslidesuper-102-${{ matrix.target }}
+          name: powerslidesuper-103-${{ matrix.target }}
           path: |
             powerslidepro-desktop/dist/*.exe
             powerslidepro-desktop/dist/*.dmg
@@ -176,21 +176,21 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: powerslidesuper-102-win
+          name: powerslidesuper-103-win
           path: release-assets
       - uses: actions/download-artifact@v4
         with:
-          name: powerslidesuper-102-mac
+          name: powerslidesuper-103-mac
           path: release-assets
       - name: Verify release assets and generate checksums
         run: |
           set -euo pipefail
           cd release-assets
-          test -s PowerSlideSuper-1.0.2-win-x64.exe
-          test -s PowerSlideSuper-1.0.2-mac-arm64.dmg
-          test -s PowerSlideSuper-1.0.2-mac-x64.dmg
+          test -s PowerSlideSuper-1.0.3-win-x64.exe
+          test -s PowerSlideSuper-1.0.3-mac-arm64.dmg
+          test -s PowerSlideSuper-1.0.3-mac-x64.dmg
           test -s latest.yml
-          grep -q 'version: 1.0.2' latest.yml
+          grep -q 'version: 1.0.3' latest.yml
           grep -q 'PowerSlideSuper' latest.yml
           grep -q 'sha512:' latest.yml
           sha256sum *.exe *.dmg latest.yml > SHA256SUMS.txt
@@ -201,8 +201,8 @@ jobs:
           RELEASE_COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.2 --repo "$RELEASE_REPO" >/dev/null 2>&1; then
+          if gh release view v1.0.3 --repo "$RELEASE_REPO" >/dev/null 2>&1; then
             echo "Release already exists; refusing to overwrite published installers."
             exit 1
           fi
-          gh release create v1.0.2 release-assets/* --repo "$RELEASE_REPO" --target "$RELEASE_COMMIT" --title "PowerSlideSuper 1.0.2 (initial test release)" --prerelease --notes "Adds Search Address with the shared Smart Generate resolver, comma-separated references, punctuation correction, full church programs, chapter and verse-range search, and Show Now using the existing presentation bridge. Includes Windows x64 and macOS Intel and Apple Silicon installers, offline Scripture data and independent update configuration. Source: thythet/thythet commit b7e8bfd69f7b1ee32ce155a9778ecc4c727dcae3. Test release: automated build checks required; manual desktop and multi-monitor testing not yet confirmed. macOS is ad-hoc signed, not notarized. Windows signing depends on configured certificates."
+          gh release create v1.0.3 release-assets/* --repo "$RELEASE_REPO" --target "$RELEASE_COMMIT" --title "PowerSlideSuper 1.0.3 (initial test release)" --prerelease --notes "BibleApp classic light and dark colors, 2px solid search borders, saved KH/EN switch with Khmer default, localized controls and result counts. Existing Search Address, Smart Generate and Show Now retained. Includes Windows x64 and macOS Intel and Apple Silicon installers, offline Scripture data and independent update configuration. Source: thythet/thythet commit 3a43a2574c15db45211c5bfff1b359a38313aba5. Test release: automated build checks required; manual desktop and multi-monitor testing not yet confirmed. macOS is ad-hoc signed, not notarized. Windows signing depends on configured certificates."
