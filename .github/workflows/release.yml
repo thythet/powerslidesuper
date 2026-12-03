@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: thythet/thythet
-          ref: a16c4df308bc17783adb231c86a1b59169a3ad05
+          ref: 6bd9712ff0a228f940b7901e1d8671fc6451ec2c
           sparse-checkout: powerslidesuper
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -212,4 +212,4 @@ jobs:
             echo "Release already exists; refusing to overwrite published installers."
             exit 1
           fi
-          gh release create v1.0.14 release-assets/* --repo "$RELEASE_REPO" --target "$RELEASE_COMMIT" --title "PowerSlideSuper 1.0.14 — Quick Bible Formatting and Backgrounds" --prerelease --notes "Adds a simplified Formatting ribbon, quick verse and heading styling, a saved right-click verse color picker, reversible single-verse number hiding, and an all-slides background image dialog with preview and Fill/Fit/Stretch. Uses grouped Undo/Redo and retains the dialog layering fix. Existing slide body text and unrelated shapes are preserved by the targeted formatting commands. Includes the compact inline Bible Search panel to PowerSlideSuper with separate address and content inputs, red Add to Slide plus, green Added check, Copy, and Show Now. Preserves Notes and the separate Scripture Search window. Windows x64 and macOS Intel and Apple Silicon installers with SHA-256 checksums. Public test release: manual UI and external-display verification remain recommended; macOS is not notarized. Source: thythet/thythet@a16c4df308bc17783adb231c86a1b59169a3ad05."
+          gh release create v1.0.14 release-assets/* --repo "$RELEASE_REPO" --target "$RELEASE_COMMIT" --title "PowerSlideSuper 1.0.14 — Quick Bible Formatting and Backgrounds" --prerelease --notes "Adds a simplified Formatting ribbon, quick verse and heading styling, a saved right-click verse color picker, reversible single-verse number hiding, and an all-slides background image dialog with preview and Fill/Fit/Stretch. Uses grouped Undo/Redo and retains the dialog layering fix. Existing slide body text and unrelated shapes are preserved by the targeted formatting commands. Includes the compact inline Bible Search panel to PowerSlideSuper with separate address and content inputs, red Add to Slide plus, green Added check, Copy, and Show Now. Preserves Notes and the separate Scripture Search window. Windows x64 and macOS Intel and Apple Silicon installers with SHA-256 checksums. Public test release: manual UI and external-display verification remain recommended; macOS is not notarized. Source: thythet/thythet@6bd9712ff0a228f940b7901e1d8671fc6451ec2c."
